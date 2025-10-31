@@ -1,0 +1,353 @@
+{% extends 'inventory/base.html' %}
+
+{% block title %}Kategoriyalar ro'yxati{% endblock %}
+
+{% block content %}
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        overflow: hidden;
+    }
+
+    .header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .header h2 {
+        font-size: 32px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .add-btn {
+        padding: 12px 28px;
+        background: #10b981;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .add-btn:hover {
+        background: #059669;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+    }
+
+    .content {
+        padding: 40px;
+    }
+
+    .stats {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 25px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .stat-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .stat-number {
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+    .stat-label {
+        font-size: 14px;
+        opacity: 0.9;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+        border-radius: 10px;
+        border: 1px solid #e5e7eb;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    thead {
+        background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+    }
+
+    th {
+        padding: 16px;
+        text-align: left;
+        font-weight: 700;
+        color: #1f2937;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    td {
+        padding: 16px;
+        border-bottom: 1px solid #e5e7eb;
+        color: #374151;
+        font-size: 15px;
+    }
+
+    tbody tr {
+        transition: all 0.3s ease;
+    }
+
+    tbody tr:hover {
+        background: #f9fafb;
+        box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.03);
+    }
+
+    tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .index-col {
+        width: 60px;
+        color: #9ca3af;
+        font-weight: 600;
+        text-align: center;
+    }
+
+    .name-col {
+        font-weight: 600;
+        color: #1f2937;
+        width: 20%;
+    }
+
+    .description-col {
+        color: #6b7280;
+        font-size: 14px;
+    }
+
+    .actions-col {
+        width: 20%;
+        text-align: right;
+    }
+
+    .action-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        margin-left: 6px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+    }
+
+    .edit-btn {
+        background: #dbeafe;
+        color: #0369a1;
+    }
+
+    .edit-btn:hover {
+        background: #0369a1;
+        color: white;
+        transform: scale(1.05);
+    }
+
+    .delete-btn {
+        background: #fee2e2;
+        color: #dc2626;
+    }
+
+    .delete-btn:hover {
+        background: #dc2626;
+        color: white;
+        transform: scale(1.05);
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: #9ca3af;
+    }
+
+    .empty-state-icon {
+        font-size: 60px;
+        margin-bottom: 20px;
+    }
+
+    .empty-state-text {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    .empty-state-subtext {
+        font-size: 14px;
+        color: #d1d5db;
+        margin-bottom: 20px;
+    }
+
+    .empty-state-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 24px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .empty-state-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+    }
+
+    @media (max-width: 768px) {
+        .header {
+            flex-direction: column;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .header h2 {
+            font-size: 24px;
+            justify-content: center;
+        }
+
+        th, td {
+            padding: 12px;
+            font-size: 13px;
+        }
+
+        .name-col { width: auto; }
+        .actions-col { width: auto; text-align: center; }
+
+        .action-btn {
+            margin: 4px;
+            padding: 6px 10px;
+            font-size: 12px;
+        }
+
+        .stats {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .container {
+            border-radius: 10px;
+        }
+    }
+</style>
+
+<div class="container">
+    <div class="header">
+        <h2>📁 Kategoriyalar ro'yxati</h2>
+        <a href="{% url 'add_category' %}" class="add-btn">
+            ➕ Yangi kategoriya qo'shish
+        </a>
+    </div>
+
+    <div class="content">
+        {% if categories %}
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number">{{ categories|length }}</span>
+                    <div>
+                        <div class="stat-label">Jami kategoriyalar</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="index-col">#</th>
+                            <th class="name-col">Kategoriya nomi</th>
+                            <th class="description-col">Tavsif</th>
+                            <th class="actions-col">Amallar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for cat in categories %}
+                        <tr>
+                            <td class="index-col">{{ forloop.counter }}</td>
+                            <td class="name-col">
+                                <strong>{{ cat.name }}</strong>
+                            </td>
+                            <td class="description-col">
+                                {{ cat.description|default:"—" }}
+                            </td>
+                            <td class="actions-col">
+                                <a href="{% url 'edit_category' cat.pk %}" class="action-btn edit-btn">
+                                    ✏️ Tahrirlash
+                                </a>
+                                <a href="{% url 'delete_category' cat.pk %}" class="action-btn delete-btn">
+                                    🗑️ O'chirish
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <div class="empty-state-icon">📭</div>
+                <div class="empty-state-text">Kategoriyalar mavjud emas</div>
+                <div class="empty-state-subtext">Yangi kategoriya qo'shish uchun tugmani bosing</div>
+                <a href="{% url 'add_category' %}" class="empty-state-btn">
+                    ➕ Yangi kategoriya qo'shish
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

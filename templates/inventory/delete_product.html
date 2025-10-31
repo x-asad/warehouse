@@ -1,0 +1,298 @@
+{% extends 'inventory/base.html' %}
+
+{% block title %}Mahsulot o'chirish{% endblock %}
+
+{% block content %}
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .delete-container {
+        max-width: 700px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        overflow: hidden;
+    }
+
+    .delete-header {
+        background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+        color: white;
+        padding: 40px;
+        text-align: center;
+    }
+
+    .delete-header h2 {
+        font-size: 28px;
+        margin-bottom: 10px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .delete-header p {
+        font-size: 14px;
+        opacity: 0.9;
+    }
+
+    .delete-content {
+        padding: 40px;
+    }
+
+    .warning-box {
+        background: #fef2f2;
+        border: 2px solid #fecaca;
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 30px;
+        display: flex;
+        gap: 15px;
+        align-items: flex-start;
+    }
+
+    .warning-icon {
+        font-size: 32px;
+        flex-shrink: 0;
+    }
+
+    .warning-text {
+        flex: 1;
+    }
+
+    .warning-title {
+        color: #991b1b;
+        font-weight: 700;
+        margin-bottom: 8px;
+        font-size: 16px;
+    }
+
+    .warning-description {
+        color: #7f1d1d;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .product-info {
+        background: #f3f4f6;
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 25px;
+        border-left: 4px solid #dc2626;
+    }
+
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 12px;
+        font-size: 14px;
+    }
+
+    .info-row:last-child {
+        margin-bottom: 0;
+    }
+
+    .info-label {
+        color: #6b7280;
+        font-weight: 600;
+    }
+
+    .info-value {
+        color: #1f2937;
+        font-weight: 600;
+    }
+
+    .divider {
+        height: 1px;
+        background: #e5e7eb;
+        margin: 25px 0;
+    }
+
+    .confirmation-text {
+        color: #4b5563;
+        font-size: 14px;
+        margin-bottom: 20px;
+        text-align: center;
+        line-height: 1.6;
+    }
+
+    .confirmation-text strong {
+        color: #1f2937;
+        font-weight: 700;
+    }
+
+    .btn-group {
+        display: flex;
+        gap: 12px;
+        margin-top: 30px;
+    }
+
+    .btn-delete {
+        flex: 1;
+        padding: 14px 24px;
+        background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .btn-delete:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(220, 38, 38, 0.3);
+    }
+
+    .btn-delete:active {
+        transform: translateY(0);
+    }
+
+    .btn-cancel {
+        flex: 1;
+        padding: 14px 24px;
+        background: #f3f4f6;
+        color: #374151;
+        border: 2px solid #e5e7eb;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .btn-cancel:hover {
+        background: #e5e7eb;
+        border-color: #d1d5db;
+    }
+
+    .info-badge {
+        display: inline-block;
+        background: #dbeafe;
+        color: #0369a1;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 13px;
+        margin-top: 12px;
+    }
+
+    @media (max-width: 640px) {
+        .delete-header {
+            padding: 30px 20px;
+        }
+
+        .delete-header h2 {
+            font-size: 22px;
+        }
+
+        .delete-content {
+            padding: 25px;
+        }
+
+        .btn-group {
+            flex-direction: column;
+        }
+
+        .btn-delete,
+        .btn-cancel {
+            width: 100%;
+        }
+
+        .info-row {
+            flex-direction: column;
+            gap: 6px;
+        }
+    }
+</style>
+
+<div class="delete-container">
+    <div class="delete-header">
+        <h2>🗑️ Mahsulot o'chirish</h2>
+        <p>Bu amal bilan siz mahsulotni butunlay o'chirasiz</p>
+    </div>
+
+    <div class="delete-content">
+        <!-- Ogohlantirish qutisi -->
+        <div class="warning-box">
+            <div class="warning-icon">⚠️</div>
+            <div class="warning-text">
+                <div class="warning-title">Diqqat! Bu amal qaytarilmaydi</div>
+                <div class="warning-description">
+                    Mahsulotni o'chirgandan so'ng uni qayta tiklash imkoni bo'lmaydi. Iltimos, o'chirishdan oldin yaxshlab o'ylab ko'ring.
+                </div>
+            </div>
+        </div>
+
+        <!-- Mahsulot ma'lumoti -->
+        <div class="product-info">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                <div style="font-size: 18px; font-weight: 700; color: #1f2937;">📦 {{ product.name }}</div>
+                <div class="info-badge">{{ product.category.name }}</div>
+            </div>
+
+            <div class="info-row">
+                <span class="info-label">📐 O'lchov birlig:</span>
+                <span class="info-value">{{ product.get_measurement_unit_display }}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">📊 Miqdori:</span>
+                <span class="info-value">{{ product.quantity }} {{ product.measurement_unit }}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">💰 Sotib olish narxi:</span>
+                <span class="info-value">{{ product.purchase_price }} so'm</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">💵 Sotish narxi:</span>
+                <span class="info-value">{{ product.sale_price }} so'm</span>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Confirmatsiya texti -->
+        <div class="confirmation-text">
+            <strong>{{ product.name }}</strong> mahsulotini o'chirishga rozisizmi?<br>
+            <small>Bu amal qaytarilmaydi va barcha ma'lumotlar o'chib ketadi.</small>
+        </div>
+
+        <!-- Forma -->
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            <div class="btn-group">
+                <button type="submit" class="btn-delete">
+                    ✅ Ha, o'chirish
+                </button>
+                <a href="{% url 'product_list' %}" class="btn-cancel">
+                    ❌ Bekor qilish
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

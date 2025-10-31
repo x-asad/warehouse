@@ -1,0 +1,482 @@
+{% extends 'inventory/base.html' %}
+
+{% block title %}Mahsulot chiqimi{% endblock %}
+
+{% block extra_css %}
+<style>
+    .form-container {
+        max-width: 700px;
+        margin: 0 auto;
+    }
+    
+    .form-header {
+        text-align: center;
+        margin-bottom: 30px;
+        padding: 20px;
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        color: white;
+        border-radius: 10px;
+    }
+    
+    .form-header h2 {
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+    
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+    
+    .form-group {
+        margin-bottom: 20px;
+    }
+    
+    .form-group.full-width {
+        grid-column: 1 / -1;
+    }
+    
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: #495057;
+        font-weight: 500;
+    }
+    
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        font-size: 14px;
+        transition: border-color 0.3s;
+    }
+    
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+        outline: none;
+        border-color: #ef4444;
+    }
+    
+    .form-group textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+    
+    .btn-submit {
+        width: 100%;
+        padding: 14px;
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+    
+    .btn-submit:hover {
+        transform: translateY(-2px);
+    }
+    
+    .error-text {
+        color: #dc3545;
+        font-size: 12px;
+        margin-top: 5px;
+    }
+    
+    .warning-box {
+        background: #fff3cd;
+        border: 2px solid #ffc107;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        color: #856404;
+    }
+
+    .info-box {
+        background: #d1ecf1;
+        border: 2px solid #17a2b8;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        color: #0c5460;
+        animation: slideDown 0.3s ease-out;
+    }
+
+    /* Qidiruv uchun yangi stillar */
+    .search-wrapper {
+        position: relative;
+    }
+
+    .search-input {
+        width: 100%;
+        padding: 12px 40px 12px 12px;
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        font-size: 14px;
+        transition: border-color 0.3s;
+    }
+
+    .search-input:focus {
+        outline: none;
+        border-color: #ef4444;
+    }
+
+    .search-icon {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #6c757d;
+        pointer-events: none;
+    }
+
+    .dropdown-list {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        border: 2px solid #e9ecef;
+        border-top: none;
+        border-radius: 0 0 8px 8px;
+        max-height: 250px;
+        overflow-y: auto;
+        z-index: 1000;
+        display: none;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .dropdown-list.show {
+        display: block;
+    }
+
+    .dropdown-item {
+        padding: 12px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        border-bottom: 1px solid #f1f3f5;
+    }
+
+    .dropdown-item:hover {
+        background-color: #f8f9fa;
+    }
+
+    .dropdown-item:last-child {
+        border-bottom: none;
+    }
+
+    .dropdown-item.selected {
+        background-color: #fef2f2;
+    }
+
+    .no-results {
+        padding: 12px;
+        text-align: center;
+        color: #6c757d;
+        font-style: italic;
+    }
+
+    .product-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .product-name {
+        font-weight: 500;
+        color: #212529;
+    }
+
+    .product-stock {
+        font-size: 12px;
+        color: #6c757d;
+    }
+
+    .clear-search {
+        position: absolute;
+        right: 40px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: #6c757d;
+        cursor: pointer;
+        font-size: 18px;
+        padding: 0 5px;
+        display: none;
+    }
+
+    .clear-search:hover {
+        color: #ef4444;
+    }
+
+    .clear-search.show {
+        display: block;
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-header">
+        <h2>⬆️ Mahsulot chiqimi</h2>
+        <p>Ombordan mahsulot chiqarish</p>
+    </div>
+
+    <div class="warning-box">
+        ⚠️ <strong>Diqqat:</strong> Chiqarilayotgan mahsulot miqdorini tekshiring!
+    </div>
+
+    <div id="stock-info" class="info-box" style="display:none;">
+        <strong>📊 Omborda:</strong> <span id="stock-quantity">0</span> <span id="stock-unit"></span>
+    </div>
+
+    <form method="post" id="stock-out-form">
+        {% csrf_token %}
+
+        <div class="form-grid">
+            <div class="form-group full-width">
+                <label for="product-search">📦 Mahsulot *</label>
+                <div class="search-wrapper">
+                    <input
+                        type="text"
+                        id="product-search"
+                        class="search-input"
+                        placeholder="Mahsulot nomini kiriting..."
+                        autocomplete="off"
+                    >
+                    <button type="button" class="clear-search" id="clear-search">×</button>
+                    <span class="search-icon">🔍</span>
+                    <div class="dropdown-list" id="dropdown-list"></div>
+                </div>
+                <!-- Hidden input for actual product ID -->
+                <input type="hidden" name="product" id="product-id" required>
+                {% if form.product.errors %}
+                    <div class="error-text">{{ form.product.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.quantity.id_for_label }}">📏 Miqdor *</label>
+                {{ form.quantity }}
+                {% if form.quantity.errors %}
+                    <div class="error-text">{{ form.quantity.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.unit.id_for_label }}">📐 Birlik *</label>
+                {{ form.unit }}
+                {% if form.unit.errors %}
+                    <div class="error-text">{{ form.unit.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group full-width">
+                <label for="{{ form.note.id_for_label }}">📝 Izoh</label>
+                {{ form.note }}
+                {% if form.note.errors %}
+                    <div class="error-text">{{ form.note.errors.0 }}</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <button type="submit" class="btn-submit">Chiqarish</button>
+    </form>
+</div>
+
+<script>
+// Mahsulotlar ma'lumotlarini backend dan olish
+const productData = {
+    {% for product in products %}
+    "{{ product.id }}": {
+        name: "{{ product.name }}",
+        quantity: {{ product.quantity }},
+        unit: "{{ product.unit }}"
+    }{% if not forloop.last %},{% endif %}
+    {% endfor %}
+};
+
+// DOM elementlari
+const searchInput = document.getElementById('product-search');
+const dropdownList = document.getElementById('dropdown-list');
+const productIdInput = document.getElementById('product-id');
+const clearBtn = document.getElementById('clear-search');
+const stockInfo = document.getElementById('stock-info');
+const stockQuantity = document.getElementById('stock-quantity');
+const stockUnit = document.getElementById('stock-unit');
+const quantityInput = document.querySelector('input[name="quantity"]');
+const form = document.getElementById('stock-out-form');
+
+let selectedProductId = null;
+
+// Qidiruv funksiyasi
+function searchProducts(query) {
+    const results = [];
+    const lowerQuery = query.toLowerCase();
+
+    for (const [id, product] of Object.entries(productData)) {
+        if (product.name.toLowerCase().includes(lowerQuery)) {
+            results.push({ id, ...product });
+        }
+    }
+
+    return results;
+}
+
+// Dropdown ni ko'rsatish
+function showDropdown(results) {
+    dropdownList.innerHTML = '';
+
+    if (results.length === 0) {
+        dropdownList.innerHTML = '<div class="no-results">Mahsulot topilmadi</div>';
+    } else {
+        results.forEach(product => {
+            const item = document.createElement('div');
+            item.className = 'dropdown-item';
+            item.innerHTML = `
+                <div class="product-info">
+                    <span class="product-name">${product.name}</span>
+                    <span class="product-stock">${product.quantity} ${product.unit}</span>
+                </div>
+            `;
+            item.onclick = () => selectProduct(product.id, product.name);
+            dropdownList.appendChild(item);
+        });
+    }
+
+    dropdownList.classList.add('show');
+}
+
+// Mahsulotni tanlash
+function selectProduct(id, name) {
+    selectedProductId = id;
+    productIdInput.value = id;
+    searchInput.value = name;
+    dropdownList.classList.remove('show');
+    clearBtn.classList.add('show');
+
+    // Stock ma'lumotlarini ko'rsatish
+    const product = productData[id];
+    stockQuantity.textContent = product.quantity;
+    stockUnit.textContent = product.unit;
+    stockInfo.style.display = 'block';
+
+    // Miqdor inputiga max qiymat qo'yish
+    quantityInput.setAttribute('max', product.quantity);
+}
+
+// Qidiruvni tozalash
+function clearSearch() {
+    searchInput.value = '';
+    productIdInput.value = '';
+    selectedProductId = null;
+    dropdownList.classList.remove('show');
+    clearBtn.classList.remove('show');
+    stockInfo.style.display = 'none';
+    searchInput.focus();
+}
+
+// Event listeners
+searchInput.addEventListener('input', function() {
+    const query = this.value.trim();
+
+    if (query.length > 0) {
+        clearBtn.classList.add('show');
+        const results = searchProducts(query);
+        showDropdown(results);
+    } else {
+        clearBtn.classList.remove('show');
+        dropdownList.classList.remove('show');
+        productIdInput.value = '';
+        selectedProductId = null;
+        stockInfo.style.display = 'none';
+    }
+});
+
+searchInput.addEventListener('focus', function() {
+    if (this.value.trim().length > 0) {
+        const results = searchProducts(this.value.trim());
+        showDropdown(results);
+    }
+});
+
+clearBtn.addEventListener('click', clearSearch);
+
+// Tashqariga bosilganda dropdown ni yopish
+document.addEventListener('click', function(e) {
+    if (!searchInput.contains(e.target) && !dropdownList.contains(e.target)) {
+        dropdownList.classList.remove('show');
+    }
+});
+
+// Form yuborilishidan oldin tekshirish
+form.addEventListener('submit', function(e) {
+    const productId = productIdInput.value;
+    const quantity = parseInt(quantityInput.value);
+
+    if (!productId) {
+        e.preventDefault();
+        alert('❌ Iltimos, mahsulotni tanlang!');
+        searchInput.focus();
+        return;
+    }
+
+    if (productData[productId]) {
+        const availableQuantity = productData[productId].quantity;
+
+        if (quantity > availableQuantity) {
+            e.preventDefault();
+            alert(`❌ Xatolik! Omborda ${availableQuantity} ${productData[productId].unit} bor. Siz ${quantity} chiqarishga harakat qilyapsiz.`);
+            quantityInput.focus();
+        }
+    }
+});
+
+// Keyboard navigation
+searchInput.addEventListener('keydown', function(e) {
+    const items = dropdownList.querySelectorAll('.dropdown-item');
+    const activeItem = dropdownList.querySelector('.dropdown-item.selected');
+    let index = Array.from(items).indexOf(activeItem);
+
+    if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (index < items.length - 1) {
+            if (activeItem) activeItem.classList.remove('selected');
+            items[index + 1].classList.add('selected');
+        }
+    } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (index > 0) {
+            if (activeItem) activeItem.classList.remove('selected');
+            items[index - 1].classList.add('selected');
+        }
+    } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (activeItem) {
+            activeItem.click();
+        }
+    } else if (e.key === 'Escape') {
+        dropdownList.classList.remove('show');
+    }
+});
+</script>
+{% endblock %}

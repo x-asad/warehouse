@@ -1,0 +1,244 @@
+{% extends 'inventory/base.html' %}
+
+{% block title %}Kategoriyani o'chirish{% endblock %}
+
+{% block content %}
+<style>
+    .delete-container {
+        max-width: 600px;
+        margin: 50px auto;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+    }
+
+    .delete-header {
+        background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+    }
+
+    .delete-icon {
+        font-size: 60px;
+        margin-bottom: 15px;
+    }
+
+    .delete-header h2 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 700;
+    }
+
+    .delete-content {
+        padding: 40px;
+    }
+
+    .warning-box {
+        background: #fef3c7;
+        border-left: 4px solid #f59e0b;
+        padding: 20px;
+        margin-bottom: 30px;
+        border-radius: 8px;
+    }
+
+    .warning-title {
+        font-weight: 700;
+        color: #92400e;
+        font-size: 18px;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .warning-text {
+        color: #78350f;
+        line-height: 1.6;
+    }
+
+    .error-box {
+        background: #fee2e2;
+        border-left: 4px solid #dc2626;
+        padding: 20px;
+        margin-bottom: 30px;
+        border-radius: 8px;
+    }
+
+    .error-title {
+        font-weight: 700;
+        color: #991b1b;
+        font-size: 18px;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .error-text {
+        color: #7f1d1d;
+        line-height: 1.6;
+    }
+
+    .info-box {
+        background: #f3f4f6;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 30px;
+    }
+
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .info-row:last-child {
+        border-bottom: none;
+    }
+
+    .info-label {
+        font-weight: 600;
+        color: #6b7280;
+    }
+
+    .info-value {
+        color: #1f2937;
+        font-weight: 700;
+    }
+
+    .button-group {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+    }
+
+    .btn {
+        padding: 12px 30px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .btn-danger {
+        background: #dc2626;
+        color: white;
+    }
+
+    .btn-danger:hover {
+        background: #991b1b;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(220, 38, 38, 0.3);
+    }
+
+    .btn-danger:disabled {
+        background: #9ca3af;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .btn-secondary {
+        background: #6b7280;
+        color: white;
+    }
+
+    .btn-secondary:hover {
+        background: #4b5563;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(107, 114, 128, 0.3);
+    }
+</style>
+
+<div class="delete-container">
+    <div class="delete-header">
+        <div class="delete-icon">🗑️</div>
+        <h2>Kategoriyani o'chirish</h2>
+    </div>
+
+    <div class="delete-content">
+        {% if products_count > 0 %}
+            <!-- XATO: Kategoriyada mahsulotlar bor -->
+            <div class="error-box">
+                <div class="error-title">
+                    <span>❌</span>
+                    <span>O'chirib bo'lmaydi!</span>
+                </div>
+                <div class="error-text">
+                    <strong>"{{ category.name }}"</strong> kategoriyasida <strong>{{ products_count }} ta mahsulot</strong> mavjud.
+                    <br><br>
+                    Kategoriyani o'chirish uchun:
+                    <ul style="margin-top: 10px; padding-left: 20px;">
+                        <li>Barcha mahsulotlarni boshqa kategoriyaga o'tkazing</li>
+                        <li>Yoki mahsulotlarni o'chiring</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-row">
+                    <span class="info-label">Kategoriya nomi:</span>
+                    <span class="info-value">{{ category.name }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Mahsulotlar soni:</span>
+                    <span class="info-value" style="color: #dc2626;">{{ products_count }} ta</span>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <a href="{% url 'category_list' %}" class="btn btn-secondary">
+                    ← Orqaga qaytish
+                </a>
+            </div>
+        {% else %}
+            <!-- O'chirish mumkin -->
+            <div class="warning-box">
+                <div class="warning-title">
+                    <span>⚠️</span>
+                    <span>Diqqat!</span>
+                </div>
+                <div class="warning-text">
+                    Siz <strong>"{{ category.name }}"</strong> kategoriyasini o'chirmoqchisiz.
+                    <br><br>
+                    Bu amalni ortga qaytarib bo'lmaydi!
+                </div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-row">
+                    <span class="info-label">Kategoriya nomi:</span>
+                    <span class="info-value">{{ category.name }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Tavsif:</span>
+                    <span class="info-value">{{ category.description|default:"--" }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Mahsulotlar:</span>
+                    <span class="info-value" style="color: #059669;">0 ta (xavfsiz)</span>
+                </div>
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+                <div class="button-group">
+                    <a href="{% url 'category_list' %}" class="btn btn-secondary">
+                        ← Bekor qilish
+                    </a>
+                    <button type="submit" class="btn btn-danger">
+                        🗑️ Ha, o'chirish
+                    </button>
+                </div>
+            </form>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

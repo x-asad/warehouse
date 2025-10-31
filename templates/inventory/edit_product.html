@@ -1,0 +1,349 @@
+{% extends 'inventory/base.html' %}
+
+{% block title %}Mahsulot tahrirlash{% endblock %}
+
+{% block content %}
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .form-container {
+        max-width: 700px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        padding: 40px;
+    }
+
+    .form-header {
+        text-align: center;
+        margin-bottom: 35px;
+        border-bottom: 2px solid #e9ecef;
+        padding-bottom: 20px;
+    }
+
+    .form-header h2 {
+        color: #667eea;
+        font-size: 28px;
+        margin-bottom: 10px;
+        font-weight: 700;
+    }
+
+    .form-header p {
+        color: #6b7280;
+        font-size: 14px;
+        margin: 5px 0;
+    }
+
+    .current-product {
+        display: inline-block;
+        background: #dbeafe;
+        color: #0369a1;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-weight: 600;
+        margin-top: 10px;
+        font-size: 14px;
+    }
+
+    .product-info {
+        background: #f3f4f6;
+        border-radius: 10px;
+        padding: 16px;
+        margin-bottom: 25px;
+        border-left: 4px solid #667eea;
+    }
+
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 12px;
+        font-size: 14px;
+    }
+
+    .info-row:last-child {
+        margin-bottom: 0;
+    }
+
+    .info-label {
+        color: #6b7280;
+        font-weight: 600;
+    }
+
+    .info-value {
+        color: #1f2937;
+        font-weight: 600;
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 10px;
+        color: #374151;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .required {
+        color: #dc2626;
+        margin-left: 4px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: inherit;
+        transition: all 0.3s ease;
+        background: white;
+    }
+
+    .form-group input:hover,
+    .form-group select:hover,
+    .form-group textarea:hover {
+        border-color: #d1d5db;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        background: #fafbff;
+    }
+
+    .error-message {
+        color: #dc2626;
+        font-size: 12px;
+        margin-top: 6px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .error-message::before {
+        content: "⚠️";
+    }
+
+    .form-group.has-error input,
+    .form-group.has-error select {
+        border-color: #dc2626;
+        background: #fef2f2;
+    }
+
+    .help-text {
+        color: #9ca3af;
+        font-size: 13px;
+        margin-top: 6px;
+    }
+
+    .btn-group {
+        display: flex;
+        gap: 12px;
+        margin-top: 30px;
+    }
+
+    .btn-save {
+        flex: 1;
+        padding: 14px 24px;
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .btn-save:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-save:active {
+        transform: translateY(0);
+    }
+
+    .btn-delete {
+        flex: 1;
+        padding: 14px 24px;
+        background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        text-decoration: none;
+    }
+
+    .btn-delete:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(220, 38, 38, 0.3);
+    }
+
+    .btn-cancel {
+        flex: 1;
+        padding: 14px 24px;
+        background: #f3f4f6;
+        color: #374151;
+        border: 2px solid #e5e7eb;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .btn-cancel:hover {
+        background: #e5e7eb;
+        border-color: #d1d5db;
+    }
+
+    .button-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+        .form-container {
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .form-header h2 {
+            font-size: 22px;
+        }
+
+        .button-row {
+            grid-template-columns: 1fr;
+        }
+
+        .btn-save,
+        .btn-delete,
+        .btn-cancel {
+            width: 100%;
+        }
+
+        input, select, textarea {
+            font-size: 16px !important;
+        }
+
+        .info-row {
+            flex-direction: column;
+            gap: 6px;
+        }
+    }
+</style>
+
+<div class="form-container">
+    <div class="form-header">
+        <h2>✏️ Mahsulot tahrirlash</h2>
+        <p>Mahsulotning ma'lumotlarini o'zgartiring</p>
+        <div class="current-product">📦 {{ product.name }}</div>
+    </div>
+
+    <!-- Mahsulot ma'lumoti -->
+    <div class="product-info">
+        <div class="info-row">
+            <span class="info-label">📁 Kategoriya:</span>
+            <span class="info-value">{{ product.category.name }}</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">📐 O'lchov birlig:</span>
+            <span class="info-value">{{ product.get_measurement_unit_display }}</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">📊 Miqdori:</span>
+            <span class="info-value">{{ product.quantity }} {{ product.measurement_unit }}</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">💰 Sotib olish narxi:</span>
+            <span class="info-value">{{ product.purchase_price }} so'm</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">💵 Sotish narxi:</span>
+            <span class="info-value">{{ product.sale_price }} so'm</span>
+        </div>
+    </div>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        <!-- Mahsulot nomi -->
+        <div class="form-group {% if form.name.errors %}has-error{% endif %}">
+            <label for="{{ form.name.id_for_label }}">
+                📦 Mahsulot nomi <span class="required">*</span>
+            </label>
+            {{ form.name }}
+            {% if form.name.errors %}
+                <div class="error-message">{{ form.name.errors.0 }}</div>
+            {% else %}
+                <div class="help-text">Mahsulotning nomini o'zgartiring</div>
+            {% endif %}
+        </div>
+
+        <!-- Kategoriya -->
+        <div class="form-group {% if form.category.errors %}has-error{% endif %}">
+            <label for="{{ form.category.id_for_label }}">
+                📁 Kategoriya <span class="required">*</span>
+            </label>
+            {{ form.category }}
+            {% if form.category.errors %}
+                <div class="error-message">{{ form.category.errors.0 }}</div>
+            {% else %}
+                <div class="help-text">Mahsulot kategoriyasini o'zgartiring</div>
+            {% endif %}
+        </div>
+
+        <!-- Tugmalar -->
+        <div class="button-row">
+            <button type="submit" class="btn-save">
+                ✅ O'zgarishlarni saqlash
+            </button>
+            <a href="{% url 'delete_product' product.pk %}" class="btn-delete">
+                🗑️ O'chirish
+            </a>
+            <a href="{% url 'product_list' %}" class="btn-cancel">
+                ❌ Orqaga qaytish
+            </a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}
